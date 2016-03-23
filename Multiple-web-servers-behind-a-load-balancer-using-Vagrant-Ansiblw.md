@@ -27,7 +27,7 @@ During production deployment of web sites, I am aware that one can use pre tasks
 **Test the loadbalancer**  
 To test the load balancer,testlb.rb file is included which sends N requests to loadbalanced host and reads the host name (from response header) and stores the count of different hosts it has received response from.
 
-**How to run:  **
+**How to run:  **  
 `$git clone https://github.com/DipeshMitthalal/Vagrant-Ansible.git`
 
 `$cd Vagrant-Ansible`
