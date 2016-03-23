@@ -1,16 +1,16 @@
-Vagrant-Ansible
+**Vagrant-Ansible**
 This project uses vagrant to create N virtual machines and configure loadbalancer on another virtual machine. Ansible is used for Provisioning the virtual machines.
 
-Focus area: 
+**Focus area:** 
 In this assignment I focused more on making solution more generic (dynamic inventory, N machines, reusable tasks, config templates, maximum usage of ansible facts, separation of roles).
 
-Vagrant: Vagrant script creates N number of virtual ubuntu boxes to be used as web servers and 1 extra box to be used as load balancer. 
+**Vagrant:** Vagrant script creates N number of virtual ubuntu boxes to be used as web servers and 1 extra box to be used as load balancer. 
 variables in vagrant file - 
 NUMBER_OF_WEBSERVERS = N // Number of required web servers
 Load balancer IP: 10.0.15.11 
 Webserver ip address starts from 10.0.15.21
 
-Ansible: The inventory along with right group is dynamically generated. I have also supplied ansible.cfg file which links to generated inventory and useful to run ansible locally.
+**Ansible:** The inventory along with right group is dynamically generated. I have also supplied ansible.cfg file which links to generated inventory and useful to run ansible locally.
 I have used the concept of ansible roles to avoid big playbook file and have it organized and to have reusable pieces of code. Primary roles are common, lb and web.
 
 Ansible roles:
