@@ -14,9 +14,9 @@ Webserver ip address starts from 10.0.15.21
 I have used the concept of ansible roles to avoid big playbook file and have it organized and to have reusable pieces of code. Primary roles are common, lb and web.
 
 **Ansible roles:**
-1. common - holds tasks and handlers which is common to both load balancer and web server. It installs nginx and git 
-1. lb - task and handlers for loadbalancers. It also has config template for ngnix loadbalancer setup (roundrobin). 
-3. web - task and handlers for web servers. It also has sample html and config template for nginx webserver setup.
+* common - holds tasks and handlers which is common to both load balancer and web server. It installs nginx and git 
+* lb - task and handlers for loadbalancers. It also has config template for ngnix loadbalancer setup (roundrobin). 
+* web - task and handlers for web servers. It also has sample html and config template for nginx webserver setup.
 
 _Ansible playbook pb_web_ provisions the created web servers by installing git, nginx and copy index.html template to webnodes. One can also pull in code from git and same is tested , But that part of task is commented out for now. I have also configured nginx to add a custom response header to include name of hosts.
 
@@ -28,19 +28,19 @@ Test the loadbalancer
 To test the load balancer,testlb.rb file is included which sends N requests to loadbalanced host and reads the host name (from response header) and stores the count of different hosts it has received response from.
 
 How to run:
-$git clone https://github.com/DipeshMitthalal/Vagrant-Ansible.git
+`$git clone https://github.com/DipeshMitthalal/Vagrant-Ansible.git`
 
-$cd Vagrant-Ansible
+`$cd Vagrant-Ansible`
 
-$vagrant up 
+`$vagrant up `
 
 This will start the VM, and run the provisioning playbook (on the first VM startup).
 To re-run a playbook on an existing VM, just run:
 
-$vagrant provision
+`$vagrant provision`
  
 -optional
-$ansible-playbook pb_web.yml 
+`$ansible-playbook pb_web.yml `
 
 To run ansible manually inside the project directory, I have included ansible.cfg file which links the generated host file. 
 
@@ -50,7 +50,7 @@ Usage of ruby script to test load balancer
 -v, --version Display the version 
 -h, --help Display this help 
 
--$ruby testlb.rb -u "10.0.15.11" -n 100 
+-`$ruby testlb.rb -u "10.0.15.11" -n 100` 
 web1  34
 web2  33
 web3  33
