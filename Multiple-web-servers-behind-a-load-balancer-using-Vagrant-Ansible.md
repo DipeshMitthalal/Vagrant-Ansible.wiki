@@ -71,7 +71,7 @@ Nginx not getting restarted via ansible 3 hours:
 Config is updated but ansible is somehow skipping the restart nginx handler
 Reason: I did not enable sudo option. Hence, it silently failed to restart nginx
 
-Screenshots:  
+**Screenshots:**  
 ![Request 1](http://s12.postimg.org/6qgbt0bct/Screen_Shot_2016_03_23_at_11_28_05_PM.png)
 ![Request 2](http://s24.postimg.org/61q2hm6hx/Screen_Shot_2016_03_23_at_11_28_47_PM.png)
 ![Request 3](http://s10.postimg.org/k04eatzhl/Screen_Shot_2016_03_23_at_11_29_28_PM.png)
