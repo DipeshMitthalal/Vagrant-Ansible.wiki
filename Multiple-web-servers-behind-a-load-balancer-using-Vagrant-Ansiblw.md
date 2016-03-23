@@ -13,16 +13,16 @@ Webserver ip address starts from 10.0.15.21
 **Ansible:** The inventory along with right group is dynamically generated. I have also supplied ansible.cfg file which links to generated inventory and useful to run ansible locally.
 I have used the concept of ansible roles to avoid big playbook file and have it organized and to have reusable pieces of code. Primary roles are common, lb and web.
 
-Ansible roles:
-common - holds tasks and handlers which is common to both load balancer and web server. It installs nginx and git 
-lb - task and handlers for loadbalancers. It also has config template for ngnix loadbalancer setup (roundrobin). 
-web - task and handlers for web servers. It also has sample html and config template for nginx webserver setup.
+**Ansible roles:**
+1. common - holds tasks and handlers which is common to both load balancer and web server. It installs nginx and git 
+1. lb - task and handlers for loadbalancers. It also has config template for ngnix loadbalancer setup (roundrobin). 
+3. web - task and handlers for web servers. It also has sample html and config template for nginx webserver setup.
 
-Ansible playbook pb_web provisions the created web servers by installing git, nginx and copy index.html template to webnodes. One can also pull in code from git and same is tested , But that part of task is commented out for now. I have also configured nginx to add a custom response header to include name of hosts.
+_Ansible playbook pb_web_ provisions the created web servers by installing git, nginx and copy index.html template to webnodes. One can also pull in code from git and same is tested , But that part of task is commented out for now. I have also configured nginx to add a custom response header to include name of hosts.
 
-Ansible playbook pb_lb provisions the load balancer and also updates the config file for load balancer based on number of web nodes created. It uses facts from ansible to get the ip address of the hosts and add them in load balancer config of nginx.
+_Ansible playbook pb_lb_ provisions the load balancer and also updates the config file for load balancer based on _number of web nodes created. It uses facts from ansible to get the ip address of the hosts and add them in load balancer config of nginx.
 
-During production deployment of web sites, I am aware that one can use pre tasks in ansible to bring out one node at a time from load balancer, deploy web application on that node and after deployment, add the node back to loadbalancer. So that once can do rolling deployment to one node at a time with zero downtime for customers.
+During production deployment of web sites, I am aware that one can use pre tasks in ansible to bring out one node at a time from load balancer, deploy web application on that node and after deployment, add the node back to loadbalancer. So that one can do rolling deployment, with one node at a time with zero downtime for customers.
 
 Test the loadbalancer
 To test the load balancer,testlb.rb file is included which sends N requests to loadbalanced host and reads the host name (from response header) and stores the count of different hosts it has received response from.
