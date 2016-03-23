@@ -73,7 +73,7 @@ Reason: I did not enable sudo option. Hence, it silently failed to restart nginx
 
 Screenshots:
 ![Request 1](http://s28.postimg.org/m0r4s11zh/Screen_Shot_2016_03_23_at_11_28_05_PM.png)
-
+![Request 2](http://s24.postimg.org/61q2hm6hx/Screen_Shot_2016_03_23_at_11_28_47_PM.png)
 
 
 
