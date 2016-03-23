@@ -24,7 +24,7 @@ _Ansible playbook pb_lb_ provisions the load balancer and also updates the confi
 
 During production deployment of web sites, I am aware that one can use pre tasks in ansible to bring out one node at a time from load balancer, deploy web application on that node and after deployment, add the node back to loadbalancer. So that one can do rolling deployment, with one node at a time with zero downtime for customers.
 
-Test the loadbalancer
+**Test the loadbalancer**  
 To test the load balancer,testlb.rb file is included which sends N requests to loadbalanced host and reads the host name (from response header) and stores the count of different hosts it has received response from.
 
 **How to run:  **
