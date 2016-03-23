@@ -57,21 +57,21 @@ web3  33
 
 Please note that order of supplied arguments cannot be changed. That means it is always host name(-u) followed by number of requests(-n)
 
-Improvements: With the supplied vagrant file it cannot create more than 235 machines. In order to accommodate more machines, a logic needs to written which can generate range of IP address. If needed, we can use DHCP to generate IP address and we will get N nodes. In this case, usage of DHCP with exclusion (Load balancer's IP) might be required. I have not investigated this further as in real life, machines are created and specific range of IP address is allocated.
+**Improvements:** With the supplied vagrant file it cannot create more than 235 machines. In order to accommodate more machines, a logic needs to written which can generate range of IP address. If needed, we can use DHCP to generate IP address and we will get N nodes. In this case, usage of DHCP with exclusion (Load balancer's IP) might be required. I have not investigated this further as in real life, machines are created and specific range of IP address is allocated.
 
-Remarks:
-I have used vagrant before but this is first time I used ansible and I thoroughly enjoyed learning it. Same goes with nginx as I never used it before. I did not focus on security aspect for the web server.
+**Remarks:**
+I have used vagrant before, but this is first time I used ansible and I thoroughly enjoyed learning it. Same goes with nginx as I never used it before. I also did not focus on security aspect for the web server.
 
-Most time taking issues faced:
+**Most time taking issues faced:**
 Nginx config 4 hours
 Error: connection refused
 Reason: I forgot to link config files from sites-available to sites-enabled
 
 Nginx not getting restarted via ansible 3 hours:
 Config is updated but ansible is somehow skipping the restart nginx handler
-Reason: I did not enable sudo option .hence it was unable to restart nginx and silently failed
+Reason: I did not enable sudo option. Hence, it silently failed to restart nginx
 
-Browser screen shots:
+
 
 
 
