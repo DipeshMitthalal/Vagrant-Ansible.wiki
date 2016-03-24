@@ -57,7 +57,14 @@ web3  33
 
 Please note that order of supplied arguments cannot be changed. That means it is always host name(-u) followed by number of requests(-n)
 
-**Improvements:** With the supplied vagrant file it cannot create more than 235 machines. In order to accommodate more machines, a logic needs to written which can generate range of IP address. If needed, we can use DHCP to generate IP address and we will get N nodes. In this case, usage of DHCP with exclusion (Load balancer's IP) might be required. I have not investigated this further as in real life, machines are created and specific range of IP address is allocated.
+**Improvements / Future Work:** 
+1. With the supplied vagrant file it cannot create more than 235 machines. In order to accommodate more machines, a logic needs to written which can generate range of IP address. If needed, we can use DHCP to generate IP address and we will get N nodes. In this case, usage of DHCP with exclusion (Load balancer's IP) might be required. I have not investigated this further as in real life, machines are created and specific range of IP address is allocated.   
+
+2. Deployment of N sites on N  machines. Present code supports only 1 site on N machines.   
+
+3. Make nginx config file in yml so that its more configurable. In this solution it is a template file in Jinja2.   
+
+4. To encourage developers to use it or tweak it with less time, a simple GUI based application to generate few playbooks based om data obtained via GUI. Also a DB can be connected to log all actions for audit and traceability.
 
 **Remarks:**
 I have used vagrant before, but this is first time I used ansible and I thoroughly enjoyed learning it. Same goes with nginx as I never used it before. I also did not focus on security aspect for the web server.
@@ -75,7 +82,5 @@ Reason: I did not enable sudo option. Hence, it silently failed to restart nginx
 ![Request 1](http://s12.postimg.org/6qgbt0bct/Screen_Shot_2016_03_23_at_11_28_05_PM.png)
 ![Request 2](http://s24.postimg.org/61q2hm6hx/Screen_Shot_2016_03_23_at_11_28_47_PM.png)
 ![Request 3](http://s10.postimg.org/k04eatzhl/Screen_Shot_2016_03_23_at_11_29_28_PM.png)
-
-
 
 
