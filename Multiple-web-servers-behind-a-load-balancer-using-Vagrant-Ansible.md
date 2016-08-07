@@ -2,7 +2,7 @@
 This project uses vagrant to create N virtual machines and configure loadbalancer on another virtual machine. Ansible is used for Provisioning the virtual machines.
 
 **Focus area:** 
-In this assignment I focused more on making solution more generic (dynamic inventory, N machines, reusable tasks, config templates, maximum usage of ansible facts, separation of roles).
+In this example, I focused more on making solution more generic (dynamic inventory, N machines, reusable tasks, config templates, maximum usage of Ansible facts, separation of roles).
 
 **Vagrant:** Vagrant script creates N number of virtual ubuntu boxes to be used as web servers and 1 extra box to be used as load balancer. 
 variables in vagrant file - 
